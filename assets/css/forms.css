@@ -1,0 +1,531 @@
+/* ============================================================
+   assets/css/forms.css
+   Form na Table Styles — Modules zote za Headmaster
+   ============================================================ */
+
+/* ============================================================
+   DATA TABLES — Meza za kuonyesha data
+   ============================================================ */
+.data-table-wrap {
+    background: var(--white);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+/* Toolbar juu ya table — search na filters */
+.table-toolbar {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.table-search {
+    position: relative;
+    flex: 1;
+    min-width: 200px;
+    max-width: 320px;
+}
+
+.table-search i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 14px;
+    pointer-events: none;
+}
+
+.table-search input {
+    width: 100%;
+    padding: 9px 14px 9px 36px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg-main);
+    color: var(--text);
+    transition: var(--transition);
+}
+
+.table-search input:focus {
+    outline: none;
+    border-color: var(--primary-light);
+    background: var(--white);
+}
+
+/* Filter select */
+.table-filter {
+    padding: 9px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg-main);
+    color: var(--text);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.table-filter:focus {
+    outline: none;
+    border-color: var(--primary-light);
+}
+
+/* Idadi ya records */
+.table-count {
+    margin-left: auto;
+    font-size: 0.8rem;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+/* Table yenyewe */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table thead th {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    padding: 12px 18px;
+    border-bottom: 2px solid var(--border);
+    white-space: nowrap;
+    background: #f8fafc;
+    cursor: pointer;
+    user-select: none;
+}
+
+.data-table thead th:hover {
+    color: var(--primary);
+}
+
+.data-table thead th .sort-icon {
+    margin-left: 4px;
+    opacity: 0.4;
+    font-size: 10px;
+}
+
+.data-table thead th.sorted .sort-icon {
+    opacity: 1;
+    color: var(--primary-light);
+}
+
+.data-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+}
+
+.data-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.data-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.data-table tbody td {
+    padding: 13px 18px;
+    font-size: 0.875rem;
+    color: var(--text);
+    vertical-align: middle;
+}
+
+/* Avatar ndogo kwenye table */
+.table-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--bg-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.75rem;
+    color: var(--primary);
+    flex-shrink: 0;
+    border: 2px solid var(--border);
+}
+
+.table-name-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.table-name-cell .t-name {
+    font-weight: 600;
+    color: var(--text);
+    display: block;
+}
+
+.table-name-cell .t-sub {
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+
+/* Action buttons kwenye table */
+.table-actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.btn-action {
+    width: 32px;
+    height: 32px;
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 14px;
+    transition: var(--transition);
+    text-decoration: none;
+}
+
+.btn-action:hover {
+    border-color: var(--primary-light);
+    color: var(--primary-light);
+    background: rgba(37,99,168,0.04);
+}
+
+.btn-action.danger:hover {
+    border-color: #dc2626;
+    color: #dc2626;
+    background: #fef2f2;
+}
+
+/* Pagination */
+.table-pagination {
+    padding: 14px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pagination-info {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.pagination-btns {
+    display: flex;
+    gap: 4px;
+}
+
+.page-btn {
+    width: 34px;
+    height: 34px;
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--muted);
+    transition: var(--transition);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.page-btn:hover,
+.page-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+.page-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ============================================================
+   FORMS — Fomu za kuingiza data
+   ============================================================ */
+.form-card {
+    background: var(--white);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    max-width: 780px;
+}
+
+.form-card-header {
+    padding: 20px 28px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.form-card-icon {
+    width: 42px;
+    height: 42px;
+    background: rgba(26,60,94,0.08);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.form-card-header h4 {
+    font-family: 'Sora', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0;
+}
+
+.form-card-header p {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin: 2px 0 0;
+}
+
+.form-card-body {
+    padding: 28px;
+}
+
+/* Form row — columns mbili */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.form-row.single {
+    grid-template-columns: 1fr;
+}
+
+.form-row.three {
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+/* Form group — label + input */
+.fg {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.fg label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.fg label .req {
+    color: #dc2626;
+    margin-left: 2px;
+}
+
+/* Input fields */
+.fg input,
+.fg select,
+.fg textarea {
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    font-size: 0.9rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg-main);
+    color: var(--text);
+    transition: var(--transition);
+    width: 100%;
+}
+
+.fg input:focus,
+.fg select:focus,
+.fg textarea:focus {
+    outline: none;
+    border-color: var(--primary-light);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(37,99,168,0.08);
+}
+
+.fg input.is-invalid,
+.fg select.is-invalid {
+    border-color: #dc2626;
+    background: #fef2f2;
+}
+
+.fg .field-error {
+    font-size: 0.75rem;
+    color: #dc2626;
+    display: none;
+}
+
+.fg .field-error.show {
+    display: block;
+}
+
+.fg .field-hint {
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+
+/* Kiungo cha auto-generated field */
+.fg .auto-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.7rem;
+    background: #dcfce7;
+    color: #166534;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.fg textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+/* Divider kati ya sections za form */
+.form-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 8px 0 20px;
+}
+
+.form-section-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Form footer — buttons */
+.form-card-footer {
+    padding: 20px 28px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    background: #f8fafc;
+}
+
+/* ============================================================
+   ALERTS — Ujumbe wa mafanikio au makosa
+   ============================================================ */
+.alert-box {
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.alert-box i {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.alert-box.success {
+    background: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.alert-box.error {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.alert-box.warning {
+    background: #fefce8;
+    color: #854d0e;
+    border: 1px solid #fef08a;
+}
+
+.alert-box.info {
+    background: #eff6ff;
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+}
+
+/* ============================================================
+   CONFIRM DELETE MODAL
+   ============================================================ */
+.modal-custom .modal-content {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+}
+
+.modal-custom .modal-header {
+    border-bottom: 1px solid var(--border);
+    padding: 20px 24px;
+}
+
+.modal-custom .modal-body {
+    padding: 24px;
+}
+
+.modal-custom .modal-footer {
+    border-top: 1px solid var(--border);
+    padding: 16px 24px;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row.three {
+        grid-template-columns: 1fr;
+    }
+
+    .form-card-body {
+        padding: 20px 16px;
+    }
+
+    .table-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .table-search {
+        max-width: 100%;
+    }
+
+    .table-count {
+        margin-left: 0;
+    }
+}

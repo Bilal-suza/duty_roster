@@ -1,0 +1,789 @@
+/* ============================================================
+   assets/css/layout.css
+   Header na Sidebar Styles — Duty Roster Management System
+   ============================================================ */
+
+/* --- Rangi za msingi za mfumo --- */
+:root {
+    --sidebar-bg:        #1a3c5e;
+    --sidebar-hover:     #22507d;
+    --sidebar-active:    #2563a8;
+    --sidebar-text:      rgba(255, 255, 255, 0.75);
+    --sidebar-text-active: #ffffff;
+    --sidebar-border:    rgba(255, 255, 255, 0.08);
+    --sidebar-width:     260px;
+    --sidebar-collapsed: 70px;
+
+    --header-bg:         #ffffff;
+    --header-border:     #e2e8f0;
+    --header-height:     64px;
+
+    --primary:           #1a3c5e;
+    --primary-light:     #2563a8;
+    --accent:            #f0a500;
+    --bg-main:           #f0f4f8;
+    --text:              #1e293b;
+    --muted:             #64748b;
+    --border:            #e2e8f0;
+    --white:             #ffffff;
+
+    --radius:            10px;
+    --shadow-sm:         0 2px 8px rgba(0,0,0,0.06);
+    --shadow-md:         0 4px 20px rgba(0,0,0,0.08);
+    --transition:        all 0.25s ease;
+}
+
+/* ============================================================
+   RESET NA BASE
+   ============================================================ */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg-main);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ============================================================
+   LAYOUT WRAPPER
+   ============================================================ */
+.app-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    min-height: 100vh;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    min-width: 0; /* FIX: zuia content kupanuka zaidi ya screen */
+    overflow-x: hidden;
+}
+
+.main-content.collapsed {
+    margin-left: var(--sidebar-collapsed);
+}
+
+/* ============================================================
+   SIDEBAR OVERLAY — lazima iwe nje ya sidebar (kwenye body)
+   ============================================================ */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 999; /* chini ya sidebar (1000) lakini juu ya content */
+}
+
+.sidebar-overlay.show {
+    display: block;
+}
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+.sidebar {
+    width: var(--sidebar-width);
+    background: var(--sidebar-bg);
+    min-height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+    overflow: hidden;
+    overflow-y: auto;
+}
+
+.sidebar.collapsed {
+    width: var(--sidebar-collapsed);
+}
+
+/* --- Logo --- */
+.sidebar-logo {
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--sidebar-border);
+    flex-shrink: 0;
+    gap: 12px;
+    overflow: hidden;
+}
+
+.logo-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--accent);
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.logo-icon i {
+    font-size: 18px;
+    color: var(--primary);
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: var(--transition);
+}
+
+.logo-text span:first-child {
+    font-family: 'Sora', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.02em;
+}
+
+.logo-text span:last-child {
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.45);
+    margin-top: 1px;
+}
+
+.sidebar.collapsed .logo-text {
+    opacity: 0;
+    width: 0;
+}
+
+/* --- User info --- */
+.sidebar-user {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--sidebar-border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.user-avatar {
+    width: 38px;
+    height: 38px;
+    background: var(--primary-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: white;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.user-info {
+    overflow: hidden;
+    white-space: nowrap;
+    transition: var(--transition);
+}
+
+.user-info .user-name {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--white);
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.user-info .user-role {
+    font-size: 0.7rem;
+    color: var(--accent);
+    font-weight: 500;
+}
+
+.sidebar.collapsed .user-info {
+    opacity: 0;
+    width: 0;
+}
+
+/* --- Menu --- */
+.sidebar-menu {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 12px 0;
+}
+
+.sidebar-menu::-webkit-scrollbar { width: 4px; }
+.sidebar-menu::-webkit-scrollbar-track { background: transparent; }
+.sidebar-menu::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.15);
+    border-radius: 4px;
+}
+
+.menu-section-title {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    padding: 12px 20px 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.sidebar.collapsed .menu-section-title {
+    opacity: 0;
+    height: 0;
+    padding: 0;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 20px;
+    color: var(--sidebar-text);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: var(--transition);
+    cursor: pointer;
+    white-space: nowrap;
+    position: relative;
+    border-left: 3px solid transparent;
+}
+
+.menu-item:hover {
+    background: var(--sidebar-hover);
+    color: var(--sidebar-text-active);
+    text-decoration: none;
+}
+
+.menu-item.active {
+    background: var(--sidebar-active);
+    color: var(--sidebar-text-active);
+    border-left-color: var(--accent);
+}
+
+.menu-item i {
+    font-size: 18px;
+    flex-shrink: 0;
+    width: 22px;
+    text-align: center;
+}
+
+.menu-item .menu-label {
+    transition: var(--transition);
+    overflow: hidden;
+}
+
+.sidebar.collapsed .menu-item .menu-label {
+    opacity: 0;
+    width: 0;
+}
+
+.menu-badge {
+    margin-left: auto;
+    background: var(--accent);
+    color: var(--primary);
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 20px;
+    flex-shrink: 0;
+    transition: var(--transition);
+}
+
+.sidebar.collapsed .menu-badge {
+    opacity: 0;
+    width: 0;
+    padding: 0;
+}
+
+.menu-arrow {
+    margin-left: auto;
+    font-size: 12px;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+}
+
+.menu-item.open .menu-arrow {
+    transform: rotate(180deg);
+}
+
+.sidebar.collapsed .menu-arrow {
+    display: none;
+}
+
+.submenu {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.3s ease;
+    background: rgba(0,0,0,0.15);
+}
+
+.submenu.open {
+    max-height: 500px;
+}
+
+.sidebar.collapsed .submenu {
+    display: none;
+}
+
+.submenu .menu-item {
+    padding: 9px 20px 9px 52px;
+    font-size: 0.82rem;
+    border-left: none;
+}
+
+.sidebar.collapsed .menu-item {
+    justify-content: center;
+    padding: 11px;
+    border-left: none;
+}
+
+/* --- Footer ya sidebar --- */
+.sidebar-footer {
+    border-top: 1px solid var(--sidebar-border);
+    padding: 12px 0;
+    flex-shrink: 0;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.app-header {
+    height: var(--header-height);
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--header-border);
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-collapse {
+    width: 38px;
+    height: 38px;
+    border: none;
+    background: transparent;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 20px;
+    transition: var(--transition);
+    flex-shrink: 0;
+}
+
+.btn-collapse:hover {
+    background: var(--bg-main);
+    color: var(--primary);
+}
+
+.header-search {
+    flex: 1;
+    max-width: 380px;
+    position: relative;
+}
+
+.header-search i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 15px;
+    pointer-events: none;
+}
+
+.header-search input {
+    width: 100%;
+    padding: 9px 16px 9px 38px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg-main);
+    color: var(--text);
+    transition: var(--transition);
+}
+
+.header-search input:focus {
+    outline: none;
+    border-color: var(--primary-light);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(37,99,168,0.08);
+}
+
+.header-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.header-icon-btn {
+    width: 38px;
+    height: 38px;
+    border: none;
+    background: transparent;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 18px;
+    transition: var(--transition);
+    position: relative;
+    text-decoration: none;
+}
+
+.header-icon-btn:hover {
+    background: var(--bg-main);
+    color: var(--primary);
+}
+
+.notif-badge {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 16px;
+    height: 16px;
+    background: #ef4444;
+    border-radius: 50%;
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--white);
+}
+
+.header-divider {
+    width: 1px;
+    height: 28px;
+    background: var(--border);
+    margin: 0 4px;
+}
+
+.header-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+    color: var(--text);
+}
+
+.header-user:hover {
+    background: var(--bg-main);
+    color: var(--text);
+    text-decoration: none;
+}
+
+.header-user-avatar {
+    width: 34px;
+    height: 34px;
+    background: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}
+
+.header-user-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.header-user-info .h-user-name {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.2;
+}
+
+.header-user-info .h-user-role {
+    font-size: 0.7rem;
+    color: var(--muted);
+}
+
+/* ============================================================
+   PAGE CONTENT AREA
+   ============================================================ */
+.page-content {
+    flex: 1;
+    padding: 28px;
+    overflow-x: hidden; /* FIX: zuia horizontal scroll */
+    min-width: 0;
+}
+
+.page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.page-header-left h1 {
+    font-family: 'Sora', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+}
+
+.page-header-left p {
+    font-size: 0.875rem;
+    color: var(--muted);
+}
+
+.page-header-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* ============================================================
+   BREADCRUMB
+   ============================================================ */
+.breadcrumb-wrap { margin-bottom: 20px; }
+
+.breadcrumb {
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    font-size: 0.8rem;
+}
+
+.breadcrumb-item a {
+    color: var(--primary-light);
+    text-decoration: none;
+}
+
+.breadcrumb-item.active { color: var(--muted); }
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn-primary-custom {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 9px 20px;
+    border-radius: var(--radius);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: var(--transition);
+    text-decoration: none;
+}
+
+.btn-primary-custom:hover {
+    background: var(--primary-light);
+    color: white;
+    text-decoration: none;
+}
+
+.btn-outline-custom {
+    background: transparent;
+    color: var(--primary);
+    border: 1.5px solid var(--border);
+    padding: 9px 20px;
+    border-radius: var(--radius);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: var(--transition);
+    text-decoration: none;
+}
+
+.btn-outline-custom:hover {
+    border-color: var(--primary);
+    background: rgba(26,60,94,0.04);
+    color: var(--primary);
+    text-decoration: none;
+}
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+.card-custom {
+    background: var(--white);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+    border: none;
+    overflow: visible;
+}
+
+.card-custom .card-header-custom {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.card-custom .card-header-custom h5 {
+    font-family: 'Sora', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin: 0;
+}
+
+.card-body-custom {
+    padding: 22px;
+}
+
+/* ============================================================
+   TABLE RESPONSIVE — FIX ya class list pembeni
+   ============================================================ */
+.data-table-wrap {
+    width: 100%;
+    overflow-x: auto; /* scroll ndani ya card tu, si page yote */
+    -webkit-overflow-scrolling: touch;
+}
+
+.data-table {
+    width: 100%;
+    min-width: 600px; /* table itakuwa na scroll ndogo badala ya kwenda nje */
+    border-collapse: collapse;
+}
+
+/* ============================================================
+   RESPONSIVE — Mobile (max 768px)
+   ============================================================ */
+@media (max-width: 768px) {
+
+    /* Sidebar inafichwa kushoto kabisa */
+    .sidebar {
+        left: calc(-1 * var(--sidebar-width));
+        width: var(--sidebar-width) !important; /* ondoa collapsed kwenye mobile */
+    }
+
+    /* Sidebar inafunguka ukibonyeza toggle */
+    .sidebar.mobile-open {
+        left: 0;
+    }
+
+    /* Main content inachukua screen yote kwenye mobile */
+    .main-content {
+        margin-left: 0 !important;
+    }
+
+    .page-content {
+        padding: 12px;
+    }
+
+    /* Header — ficha search kwenye simu ndogo sana */
+    .header-search {
+        max-width: 160px;
+    }
+
+    /* Ficha user info text — onyesha avatar tu */
+    .header-user-info {
+        display: none;
+    }
+
+    /* Page header — stack vertically */
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+
+    .page-header-left h1 {
+        font-size: 1.2rem;
+    }
+
+    /* Card header — stack kwenye mobile */
+    .card-custom .card-header-custom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}
+
+/* ============================================================
+   RESPONSIVE — Simu ndogo sana (max 480px)
+   ============================================================ */
+@media (max-width: 480px) {
+
+    .app-header {
+        padding: 0 12px;
+        gap: 8px;
+    }
+
+    /* Ficha search kwenye simu ndogo — onyesha icon tu */
+    .header-search {
+        display: none;
+    }
+
+    .page-content {
+        padding: 10px;
+    }
+
+    .card-body-custom {
+        padding: 14px;
+    }
+}
+
+/* FIX: Ruhusu table scroll ndani ya card */
+.card-custom {
+    overflow: visible;
+}
+
+.data-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 0 0 14px 14px;
+}
+
+.data-table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+}
